@@ -229,7 +229,7 @@ export function BesoinsMultiplesList({
                       <select
                         value={besoin.nature}
                         onChange={e => handleUpdateField(besoin.id, "nature", e.target.value)}
-                        className="w-full pl-3.5 pr-8 py-2.5 text-xs font-medium border border-gray-200 rounded-xl bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-400/40 focus:border-orange-400 transition-all cursor-pointer"
+                        className="w-full appearance-none pl-3.5 pr-9 py-2.5 text-xs font-medium border border-gray-200 rounded-xl bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-400/40 focus:border-orange-400 transition-all cursor-pointer"
                       >
                         <option value="">Sélectionnez le domaine d'achat...</option>
                         {NATURES_BESOIN.map(grp => (
@@ -255,8 +255,7 @@ export function BesoinsMultiplesList({
                         value={besoin.categorie}
                         onChange={e => handleUpdateField(besoin.id, "categorie", e.target.value)}
                         disabled={!besoin.nature || categoriesDisponibles.length === 0}
-                        className={`w-full pl-3.5 pr-8 py-2.5 text-xs font-medium border border-gray-200 rounded-xl bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-400/40 focus:border-orange-400 transition-all cursor-pointer ${!besoin.nature ? "bg-gray-50 text-gray-400 cursor-not-allowed" : ""
-                          }`}
+                        className={`w-full appearance-none pl-3.5 pr-9 py-2.5 text-xs font-medium border border-gray-200 rounded-xl bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-400/40 focus:border-orange-400 transition-all cursor-pointer ${!besoin.nature ? "bg-gray-50 text-gray-400 cursor-not-allowed" : ""}`}
                       >
                         <option value="">
                           {!besoin.nature

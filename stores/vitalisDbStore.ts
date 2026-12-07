@@ -550,7 +550,7 @@ const SEED_FOURNISSEURS: VFournisseur[] = [
     telephone: '+225 27 21 21 39 39', telephoneCommercial: '+225 07 99 88 77 66',
     adresse: 'Boulevard de Marseille, Km 4, Treichville', ville: 'Abidjan', quartier: 'Treichville',
     rccm: 'CI-ABJ-2013-B-51204', secteurActivite: 'Aménagement d\'intérieur, mobilier, quincaillerie d\'ameublement & sanitaire',
-    logo: '/images/technibat-logo.png', agreVitalis: true, dateAgrementVitalis: '2023-03-25', statut: 'actif',
+    logo: '/images/technibat-logo.jpeg', agreVitalis: true, dateAgrementVitalis: '2023-03-25', statut: 'actif',
     nombreSouscriptions: 0, montantTotal: 0,
   },
   {
@@ -570,7 +570,7 @@ const SEED_FOURNISSEURS: VFournisseur[] = [
     telephone: '+225 27 21 75 00 00', telephoneCommercial: '+225 07 10 20 30 40',
     adresse: 'Boulevard Valéry Giscard d\'Estaing', ville: 'Abidjan', quartier: 'Marcory',
     rccm: 'CI-ABJ-2016-B-55443', secteurActivite: 'Électroménager haut de gamme, Climatisation & Électronique',
-    logo: '/images/logo_lg.webp', agreVitalis: true, dateAgrementVitalis: '2023-05-12', statut: 'actif',
+    logo: '/images/haier_logo.webp', agreVitalis: true, dateAgrementVitalis: '2023-05-12', statut: 'actif',
     nombreSouscriptions: 0, montantTotal: 0,
   },
   {

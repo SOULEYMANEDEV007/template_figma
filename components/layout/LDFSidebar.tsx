@@ -5,6 +5,7 @@ import { useVitalisDb } from "@/stores/vitalisDbStore";
 import type { LDFUserRole } from "@/types/ldf";
 import { cn } from "@/lib/utils";
 import { IMAGES, ICONS } from "@/lib/constants";
+import { ClientSidebarPromoShowcase } from "@/components/vitalis";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import Image from "next/image";
@@ -291,20 +292,31 @@ export default function LDFSidebar() {
         )}
       </div>
 
-      {/* ── Navigation principale ── */}
-      <nav className="flex-1 px-2 py-3 space-y-0.5 overflow-y-auto overflow-x-hidden">
-        {main.map((item) => (
-          <NavLink key={item.href} item={item} collapsed={isSidebarCollapsed && !mobile} pathname={pathname} />
-        ))}
+      {/* ── Navigation principale (+ Vitrine Partenaires pour l'espace Client) ── */}
+      <div className="flex-1 flex flex-col min-h-0 overflow-y-auto overflow-x-hidden">
+        <nav className="px-2 py-3 space-y-0.5 flex-shrink-0">
+          {main.map((item) => (
+            <NavLink key={item.href} item={item} collapsed={isSidebarCollapsed && !mobile} pathname={pathname} />
+          ))}
 
-        {/* Séparateur */}
-        {bottom.length > 0 && (
-          <div className="border-t my-2" style={{ borderColor: "rgba(255,255,255,0.07)" }} />
+          {/* Séparateur */}
+          {bottom.length > 0 && (
+            <div className="border-t my-2" style={{ borderColor: "rgba(255,255,255,0.07)" }} />
+          )}
+          {bottom.map((item) => (
+            <NavLink key={item.href} item={item} collapsed={isSidebarCollapsed && !mobile} pathname={pathname} />
+          ))}
+        </nav>
+
+        {/* Vitrine Publicitaire Verticale — uniquement dans l'espace Client (souscripteur) */}
+        {user.role === "souscripteur" && (
+          <ClientSidebarPromoShowcase
+            collapsed={isSidebarCollapsed && !mobile}
+            onNavigate={() => mobile && setMobileSidebarOpen(false)}
+            className="mt-auto pt-2 flex-shrink-0"
+          />
         )}
-        {bottom.map((item) => (
-          <NavLink key={item.href} item={item} collapsed={isSidebarCollapsed && !mobile} pathname={pathname} />
-        ))}
-      </nav>
+      </div>
 
       {/* ── Profil utilisateur ── */}
       {(() => {
